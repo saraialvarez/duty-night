@@ -1,0 +1,102 @@
+{
+  "track": "Wildcard",
+  "slug": "museum-floor",
+  "title": "Museum Floor",
+  "desc": "An original gallery floor plan for a light scavenger hunt",
+  "mechanic": "Read three exhibit clues, find the right object, and return to the lobby.",
+  "theme": "rooms",
+  "nodes": [
+    {
+      "id": "1",
+      "label": "Lobby",
+      "x": 205,
+      "y": 172,
+      "group": 0
+    },
+    {
+      "id": "2",
+      "label": "Paintings",
+      "x": 503,
+      "y": 172,
+      "group": 1
+    },
+    {
+      "id": "3",
+      "label": "Sculpture",
+      "x": 796,
+      "y": 172,
+      "group": 2
+    },
+    {
+      "id": "4",
+      "label": "Photo Room",
+      "x": 205,
+      "y": 339,
+      "group": 3
+    },
+    {
+      "id": "5",
+      "label": "Courtyard",
+      "x": 503,
+      "y": 339,
+      "group": 0
+    },
+    {
+      "id": "6",
+      "label": "Design",
+      "x": 796,
+      "y": 339,
+      "group": 2
+    }
+  ],
+  "edges": [
+    {
+      "source": "1",
+      "target": "2",
+      "group": 0
+    },
+    {
+      "source": "1",
+      "target": "4",
+      "group": 0
+    },
+    {
+      "source": "2",
+      "target": "3",
+      "group": 1
+    },
+    {
+      "source": "2",
+      "target": "5",
+      "group": 1
+    },
+    {
+      "source": "4",
+      "target": "5",
+      "group": 2
+    },
+    {
+      "source": "5",
+      "target": "6",
+      "group": 3
+    },
+    {
+      "source": "3",
+      "target": "6",
+      "group": 0
+    }
+  ],
+  "source": null,
+  "source_title": null,
+  "notes": null,
+  "filename": "16-museum-floor",
+  "viewBox": [
+    0,
+    0,
+    1000,
+    500
+  ],
+  "start": "1",
+  "exampleGoal": "6",
+  "mapStatus": "Original game schematic"
+}
