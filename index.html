@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RA: Night Shift</title>
+<title>RA: Night Shift ☆ 8-Bit Arcade</title>
 <style>
 :root{--bg:#101719;--panel:#1a2527;--panel2:#202e30;--ink:#f2f2e9;--muted:#a9b8b4;--lime:#c9f27b;--blue:#9bc9ee;--coral:#ffb28f;--purple:#d7b9f0;--line:#425354;--danger:#ff8e82}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293b38 0,#101719 58%);color:var(--ink);font:15px/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -10,14 +10,218 @@
 .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.85fr);gap:16px}.panel{background:linear-gradient(145deg,#1d292b,#172123);border:1px solid #354548;border-radius:17px;box-shadow:0 15px 40px #0003}.map-panel{padding:17px 17px 13px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.panel-head h2,.side h2{font-size:14px;letter-spacing:.3px;margin:0}.hint{color:var(--muted);font-size:12px}.mapwrap{background:#131c1e;border:1px solid #344447;border-radius:12px;overflow:hidden}.mapwrap svg{display:block;width:100%;height:auto;min-height:300px}.edge{stroke:#60716b;stroke-width:5;stroke-linecap:round;opacity:.75}.edge.active{stroke:var(--lime);stroke-width:7;opacity:1}.room{cursor:pointer;outline:none}.room rect{fill:#263536;stroke:#60716b;stroke-width:2;rx:12}.room text{fill:var(--ink);font-size:16px;font-weight:700;text-anchor:middle;pointer-events:none}.room .loclabel{font-size:8px;fill:#a9b8b4;font-weight:800;letter-spacing:1.5px}.room .subtext{font-size:10px;fill:#c9f27b;font-weight:800;letter-spacing:.7px}.player-marker{pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 2px 4px #0009)}.player-marker circle{fill:#c9f27b;stroke:#172123;stroke-width:3}.player-marker path{stroke:#172123;stroke-width:3.5;stroke-linecap:round;fill:none}.room .dot{fill:#9aa9a4;stroke:#172123;stroke-width:4}.room.legal rect{stroke:var(--lime);stroke-width:3;filter:drop-shadow(0 0 6px #c9f27b55)}.room.legal .dot{fill:var(--lime)}.room.current rect{fill:#3a4935;stroke:var(--lime);stroke-width:4}.room.done rect{fill:#243b36;stroke:#79b89b}.room.done .dot{fill:#79d5a9}.room:focus rect{stroke:#fff;stroke-width:4}.map-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:10px 3px 0}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:8px;height:8px;border-radius:50%;background:var(--lime)}.swatch.done{background:#79d5a9}.swatch.dim{background:#71817c}
 .side{padding:17px;display:flex;flex-direction:column;gap:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#111b1d;border:1px solid #344548;border-radius:12px;padding:11px 12px}.stat .label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;font-size:24px;margin-top:2px;letter-spacing:-.7px}.meter{height:6px;background:#344447;border-radius:20px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}.objective{background:#26352c;border:1px solid #52654a;border-radius:12px;padding:12px}.objective .tag{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--lime);font-weight:800}.objective p{margin:5px 0 0;font-size:13px}.errands{display:flex;flex-direction:column;gap:7px}.errand{display:flex;gap:10px;align-items:center;background:#111b1d;border:1px solid #344548;border-radius:10px;padding:9px 10px}.errand .ico{font-size:19px;width:26px;text-align:center}.errand b{font-size:12px;display:block}.errand small{color:var(--muted);font-size:11px}.errand.done{border-color:#47765d;background:#1b3029}.errand.done b{text-decoration:line-through;color:#a8c9b3}.errand .check{margin-left:auto;color:#8de0ae;font-size:15px}.action{background:#111b1d;border:1px solid #344548;border-radius:12px;padding:12px}.action b{font-size:12px}.action p{color:var(--muted);font-size:12px;margin:4px 0 0}.feed{min-height:66px;background:#111b1d;border:1px solid #344548;border-radius:12px;padding:10px 11px}.feed .label{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.feed p{font-size:12px;margin:5px 0 0}.controls{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:11px 14px;font:700 12px inherit;cursor:pointer;transition:transform .12s,opacity .12s}.btn:active{transform:scale(.98)}.btn.primary{background:var(--lime);color:#172016;flex:1}.btn.secondary{background:#29383a;border:1px solid #4b5b5d;color:var(--ink)}.btn:focus-visible{outline:3px solid white;outline-offset:3px}.btn:disabled{opacity:.4;cursor:not-allowed}.outcome{display:none;border-radius:12px;padding:12px;font-weight:750;font-size:13px}.outcome.show{display:block}.outcome.win{background:#1b392b;border:1px solid #4c986d;color:#a9efbd}.outcome.loss{background:#3a2424;border:1px solid #a75b55;color:#ffc0b5}.modal-backdrop{display:none;position:fixed;inset:0;z-index:10;background:#050b0bd9;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.congrats{width:min(430px,100%);text-align:center;background:linear-gradient(145deg,#263a2e,#172522);border:1px solid #8ebd75;border-radius:20px;padding:28px 24px;box-shadow:0 24px 90px #0009;animation:pop .25s ease-out}.congrats .trophy{font-size:42px}.congrats h2{color:var(--lime);font-size:30px;letter-spacing:1px;margin:8px 0}.congrats p{color:#dce8d8;margin:0 0 20px}.congrats .btn{min-width:150px}@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}.foot{color:#71817d;text-align:center;font-size:10px;margin-top:14px}
 @media(max-width:780px){.shell{padding:16px 13px 22px}.top{align-items:flex-start}.layout{grid-template-columns:1fr}.side{gap:11px}.mapwrap svg{min-height:0}.hint{max-width:125px;text-align:right}}
+
+
+/* 8-BIT ARCADE SKIN — hard edges, bitmap-style type, limited neon palette */
+:root{
+  --bg:#10091f; --panel:#17102e; --panel2:#211544; --ink:#fff4fb;
+  --muted:#c6b4db; --lime:#f8ed58; --blue:#55e7ff; --coral:#ff69bd;
+  --purple:#b78cff; --line:#604a9b; --danger:#ff5277;
+}
+*{box-sizing:border-box}
+body{
+  background-color:#10091f;
+  background-image:
+    linear-gradient(#241541 1px,transparent 1px),
+    linear-gradient(90deg,#241541 1px,transparent 1px),
+    radial-gradient(ellipse at 50% -15%,#51236b 0,#1b1034 48%,#10091f 85%);
+  background-size:24px 24px,24px 24px,auto;
+  color:var(--ink);
+  font-family:"Courier New",monospace;
+  font-weight:700;
+  letter-spacing:.15px;
+  image-rendering:pixelated;
+}
+.shell{max-width:1200px}
+.top{align-items:center}
+.eyebrow,.shift,.panel-head h2,.side h2,.stat .label,.objective .tag,
+.action b,.feed .label,.btn,.room .loclabel,.room .subtext,.map-legend,
+.foot,.congrats h2{
+  font-family:"Courier New",monospace;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+.eyebrow{color:var(--lime);font-size:11px;text-shadow:2px 2px #7b328c}
+.top h1{
+  color:#fff7fb;
+  font-family:"Courier New",monospace;
+  font-weight:1000;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  line-height:1.18;
+  text-shadow:3px 3px 0 #f04eaa,6px 6px 0 #59318f;
+  -webkit-text-stroke:.5px #fff7fb;
+}
+.sub{color:#e7d7f3;font-size:12px;letter-spacing:.35px}
+.shift{
+  color:var(--lime);background:#241545;border:3px solid var(--coral);
+  border-radius:0;padding:10px 13px;box-shadow:4px 4px 0 #090513;
+  font-size:10px;
+}
+.panel{
+  background:#1b1235;border:3px solid #8c58b7;border-radius:0;
+  box-shadow:6px 6px 0 #090513, inset 0 0 0 3px #342052;
+}
+.map-panel,.side{border-radius:0}
+.map-panel{padding:17px}
+.panel-head h2,.side h2{color:var(--lime);font-size:12px;text-shadow:2px 2px #6d3187}
+.hint{color:#d6c2e9;font-family:"Courier New",monospace;font-size:10px}
+.mapwrap{
+  background:#100a23;border:3px solid #6b4b9b;border-radius:0;
+  box-shadow:inset 0 0 0 3px #281744;
+}
+.mapwrap svg{shape-rendering:crispEdges}
+.mapwrap svg>rect:first-of-type{fill:#100a23}
+.mapwrap svg>rect:nth-of-type(2){fill:url(#grid);opacity:1}
+#grid path{stroke:#30204d;stroke-width:1}
+.edge{stroke:#65518e;stroke-width:7;stroke-linecap:square;opacity:1}
+.edge.active{
+  stroke:var(--lime);stroke-width:9;stroke-dasharray:2 11;
+  filter:drop-shadow(0 0 3px #f8ed58);
+}
+.room{shape-rendering:crispEdges}
+.room rect{
+  fill:#342054;stroke:#a56ad0;stroke-width:4;rx:0;
+  filter:drop-shadow(4px 4px 0 #080512);
+}
+.room text{fill:#fff5ff;font-family:"Courier New",monospace;font-weight:900}
+.room .loclabel{fill:var(--blue);font-size:10px;letter-spacing:2px}
+.room .subtext{fill:var(--lime);font-size:11px;letter-spacing:1px}
+.room.legal rect{fill:#4c2b70;stroke:var(--lime);stroke-width:5;filter:drop-shadow(0 0 5px #f8ed58)}
+.room.current rect{fill:#782c70;stroke:#ff79c6;stroke-width:5}
+.room.done rect{fill:#174d59;stroke:var(--blue);stroke-width:4}
+.room .dot{fill:var(--coral)}
+.player-marker{filter:drop-shadow(3px 3px 0 #090513);shape-rendering:crispEdges}
+.map-legend{font-size:9px;color:#d6c2e9}
+.swatch{width:10px;height:10px;border-radius:0;background:var(--lime);box-shadow:2px 2px 0 #090513}
+.swatch.done{background:var(--blue)}
+.swatch.dim{background:#65518e}
+.stats{gap:10px}
+.stat,.objective,.errand,.action,.feed{
+  background:#120c27;border:2px solid #61458c;border-radius:0;
+  box-shadow:3px 3px 0 #090513;
+}
+.stat{padding:12px}
+.stat .label{font-size:9px;color:#c6b4db}
+.stat strong{
+  color:var(--lime);font-family:"Courier New",monospace;
+  font-size:25px;letter-spacing:0;text-shadow:2px 2px #74368b;
+}
+.meter{height:9px;border-radius:0;background:#392655;border:1px solid #74529a}
+.meter span{background:repeating-linear-gradient(90deg,#f8ed58 0 8px,#f8ed58 8px 10px,#f8b84e 10px 12px);transition:width .2s}
+.objective{background:#251744;border-color:#a56ad0;padding:13px}
+.objective .tag{font-size:9px;color:var(--blue)}
+.objective p,.action p,.feed p{font-family:"Courier New",monospace;font-size:11px;line-height:1.55;color:#f2e6fa}
+.errand{padding:10px;background:#120c27;border-color:#60458a}
+.errand .ico{font-size:18px;filter:saturate(1.2)}
+.errand b{font-family:"Courier New",monospace;font-size:11px;color:#fff4fb}
+.errand small{font-family:"Courier New",monospace;font-size:10px;color:#c6b4db}
+.errand.done{background:#123743;border-color:var(--blue)}
+.errand.done b{color:#a9f5ff}
+.errand .check{color:var(--lime)}
+.action{border-color:#a56ad0}
+.action b{font-size:10px;color:var(--lime)}
+.feed{border-color:#60458a}
+.feed .label{font-size:9px;color:var(--blue)}
+.btn{
+  border-radius:0;padding:12px 14px;font-size:10px;
+  box-shadow:4px 4px 0 #090513;transition:transform .08s,box-shadow .08s;
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #090513}
+.btn.primary{
+  color:#20102f;background:var(--lime);border:3px solid #fff9b2;
+  text-shadow:none;
+}
+.btn.secondary{background:#39245b;border:3px solid #b78cff;color:#fff4fb}
+.btn:focus-visible{outline:3px dashed var(--blue);outline-offset:4px}
+.outcome{border-radius:0;font-family:"Courier New",monospace}
+.outcome.win{background:#123743;border:3px solid var(--blue);color:#b7f7ff}
+.outcome.loss{background:#47152e;border:3px solid var(--danger);color:#ffd4e2}
+.modal-backdrop{background:#080414ed;backdrop-filter:none}
+.congrats{
+  background:#241342;border:4px solid var(--lime);border-radius:0;
+  box-shadow:8px 8px 0 #f04eaa,16px 16px 0 #090513;
+}
+.congrats .trophy{font-size:38px;filter:drop-shadow(3px 3px 0 #090513)}
+.congrats h2{
+  color:var(--lime);font-size:26px;letter-spacing:2px;
+  text-shadow:3px 3px 0 #ed4fa9,6px 6px 0 #090513;
+}
+.congrats p{font-family:"Courier New",monospace;color:#f2e6fa;font-size:12px;line-height:1.6}
+.foot{color:#b69acb;font-size:9px}
+@media(max-width:780px){
+ .top h1{font-size:clamp(22px,6vw,34px)}
+ .shift{font-size:9px}
+ .panel{box-shadow:4px 4px 0 #090513}
+}
+
+
+/* START-OF-SHIFT PHONE + PIXEL CHAT INTRO */
+.intro-backdrop{
+ position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#080414ed;overflow-y:auto;
+}
+.intro-backdrop.hide{display:none}
+.intro-stage{display:flex;flex-direction:column;align-items:center;gap:12px;animation:introFade .25s ease-out}
+.phone-pop{position:relative;width:190px;height:310px;filter:drop-shadow(8px 9px 0 #080512);animation:phoneRing .16s ease-in-out 0s 7,phoneFloat 2.2s ease-in-out 1.15s infinite}
+.phone-top,.phone-bottom{position:absolute;left:12px;width:166px;background:linear-gradient(135deg,#ffb4df,#ec65b7);border:4px solid #24152d;box-shadow:inset 0 0 0 3px #ffd6ed}
+.phone-top{top:0;height:145px;border-radius:20px 20px 13px 13px;transform:rotate(-3deg)}
+.phone-bottom{bottom:0;height:145px;border-radius:13px 13px 24px 24px;transform:rotate(3deg)}
+.phone-hinge{position:absolute;left:20px;top:137px;width:150px;height:16px;background:#d94fa7;border:4px solid #24152d;z-index:2}
+.phone-antenna{position:absolute;right:19px;top:-13px;width:8px;height:25px;background:#ffb4df;border:3px solid #24152d;border-radius:8px;transform:rotate(17deg)}
+.phone-speaker{position:absolute;top:10px;left:61px;width:35px;height:5px;background:#71305f;border:2px solid #24152d;border-radius:5px}
+.phone-camera{position:absolute;top:9px;right:22px;width:9px;height:9px;background:#9d4d92;border:2px solid #24152d;border-radius:50%}
+.phone-screen{position:absolute;left:24px;top:31px;width:110px;height:70px;background:#34254b;border:4px solid #24152d;box-shadow:inset 0 0 0 3px #9276ad;color:#ffed77;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 17px "Courier New",monospace;letter-spacing:3px;text-shadow:2px 2px #a8428d}
+.phone-star{position:absolute;right:10px;bottom:9px;color:#fff16b;font-size:20px}
+.phone-brand{text-align:center;color:#8b286c;font:900 11px "Courier New",monospace;margin:9px 0 5px}
+.phone-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:105px;margin:auto}
+.phone-pad i{height:17px;display:grid;place-items:center;background:#ffe0f1;border:2px solid #48213f;color:#6e2c64;font:900 9px "Courier New",monospace;font-style:normal;box-shadow:1px 2px 0 #a94b91}
+.ring-caption{color:#ffef76;font:900 10px "Courier New",monospace;letter-spacing:2px;text-shadow:2px 2px #a8428d}
+.ring-dots{display:flex;gap:6px}.ring-dots i{width:6px;height:6px;background:#ff80c8;animation:dotBlink .6s steps(2,end) infinite}.ring-dots i:nth-child(2){animation-delay:.2s}.ring-dots i:nth-child(3){animation-delay:.4s}
+.message-window{
+ display:none;width:min(510px,100%);background:#fff8fb;color:#21152c;
+ border:4px solid #21152c;box-shadow:8px 8px 0 #f06ab8,14px 14px 0 #080512;
+ font-family:"Courier New",monospace;image-rendering:pixelated;
+}
+.message-window.show{display:block;animation:messagePop .32s steps(5,end)}
+.window-bar{height:32px;background:#d5f52c;border-bottom:4px solid #21152c;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#20142b;font-size:11px;font-weight:1000;letter-spacing:1px}
+.window-controls{font-size:16px;letter-spacing:2px}
+.message-content{padding:16px}
+.message-heading{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.message-heart{width:37px;height:37px;display:grid;place-items:center;background:#ffb0da;border:3px solid #21152c;color:#a62e80;font-size:22px;box-shadow:3px 3px 0 #e77ab9}
+.message-heading b{display:block;font-size:13px;font-weight:1000;line-height:1.4}
+.message-heading small{display:block;color:#72556e;font-size:9px;margin-top:3px}
+.message-intro{font-size:11px;line-height:1.55;margin:0 0 12px}
+.mission-row{display:flex;align-items:center;gap:10px;padding:9px 8px;margin:7px 0;background:#fff0f8;border:2px solid #21152c;box-shadow:3px 3px 0 #ed9bce}
+.mission-icon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;background:#f6a9d4;border:2px solid #21152c;font-size:17px;color:#5e2457}
+.mission-row b{display:block;font-size:10px;letter-spacing:.4px}
+.mission-row small{display:block;margin-top:3px;font-size:9px;line-height:1.4;color:#624a61}
+.message-warning{margin:13px 0;padding:9px;background:#f0f9a4;border:2px dashed #21152c;text-align:center;font-size:10px;font-weight:1000;color:#3c3340}
+.start-shift{width:100%;font-size:12px!important;letter-spacing:1px}
+@keyframes phoneRing{0%,100%{transform:rotate(0) translateX(0)}20%{transform:rotate(-7deg) translateX(-4px)}40%{transform:rotate(7deg) translateX(4px)}60%{transform:rotate(-6deg) translateX(-3px)}80%{transform:rotate(6deg) translateX(3px)}}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes dotBlink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes introFade{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes messagePop{0%{opacity:0;transform:scale(.82)}60%{opacity:1;transform:scale(1.03)}100%{transform:scale(1)}}
+@media(max-width:520px){
+ .intro-backdrop{padding:12px}
+ .phone-pop{transform:scale(.86);margin:-18px 0}
+ .message-content{padding:12px}
+ .message-heading b{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone-pop,.ring-dots i,.message-window{animation:none!important}
+}
+
 </style>
 </head>
 <body><main class="shell">
-<header class="top"><div><div class="eyebrow">Residence life · after hours</div><h1>RA: Night Shift</h1><p class="sub">Three calls. One floor plan. Get everyone settled before your shift ends.</p></div><div class="shift">● ON DUTY · 11:47 PM</div></header>
+<header class="top"><div><div class="eyebrow">★ 8-BIT DORM ARCADE · AFTER HOURS ★</div><h1>RA: NIGHT SHIFT ☆</h1><p class="sub">3 CALLS. 1 MAZE. SAVE THE NIGHT BEFORE GAME OVER!</p></div><div class="shift">♡ ON DUTY · 11:47 PM ♡</div></header>
 <div class="layout">
-<section class="panel map-panel"><div class="panel-head"><h2>THE DORM · FLOOR 1</h2><span class="hint">Choose a glowing connected room</span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1000 500" role="group" aria-label="Dorm floor map with six rooms connected by corridors">
+<section class="panel map-panel"><div class="panel-head"><h2>DORM MAZE · LEVEL 01</h2><span class="hint">Choose a glowing connected room</span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1000 500" role="group" aria-label="Dorm floor map with six rooms connected by corridors">
 <defs><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#344447" stroke-width=".8"/></pattern></defs><rect width="1000" height="500" fill="#131c1e"/><rect x="20" y="25" width="960" height="450" rx="18" fill="url(#grid)" opacity=".7"/>
-<g id="edges"></g><g id="rooms"></g><g id="player" class="player-marker" transform="translate(280 160)" aria-label="You are here"><circle cx="0" cy="-10" r="8"/><path d="M0 0V17 M0 5L-8 12 M0 5L8 12 M0 17L-7 27 M0 17L7 27"/></g><text x="35" y="465" fill="#7d9089" font-size="12" letter-spacing="2">NORTH WING · COMMONS · SOUTH WING</text></svg></div><div class="map-legend"><span class="key"><i class="swatch"></i> Legal next move</span><span class="key"><i class="swatch done"></i> Errand handled</span><span class="key"><i class="swatch dim"></i> Not connected</span></div></section>
+<g id="edges"></g><g id="rooms"></g><g id="player" class="player-marker" transform="translate(280 160)" aria-label="You are here"><path class="avatar-hair" d="M-11 -18 Q-13 -31 0 -31 Q13 -31 11 -17 L9 -8 L-9 -8Z"/><circle class="avatar-head" cx="0" cy="-18" r="9"/><path class="avatar-hair" d="M-9 -23 Q-3 -34 8 -26 L10 -18 Q2 -24 -8 -17Z"/><path class="avatar-body" d="M-9 -7 Q0 -13 9 -7 L12 13 L-12 13Z"/><path class="avatar-detail" d="M-4 -7 L0 -2 L4 -7 L2 4 L-2 4Z"/><path class="avatar-body" d="M-9 12 L-11 25 M9 12 L11 25" stroke-width="5" stroke-linecap="round"/><path class="avatar-detail" d="M-12 -28 L-18 -34 L-9 -33Z"/></g><text x="35" y="465" fill="#7d9089" font-size="12" letter-spacing="2">NORTH WING · COMMONS · SOUTH WING</text></svg></div><div class="map-legend"><span class="key"><i class="swatch"></i> Legal next move</span><span class="key"><i class="swatch done"></i> Errand handled</span><span class="key"><i class="swatch dim"></i> Not connected</span></div></section>
 <aside class="panel side"><div class="panel-head"><h2>TONIGHT'S SHIFT</h2><span class="hint" id="where">At Lobby</span></div>
 <div class="stats"><div class="stat"><div class="label">Moves left</div><strong id="moves">7</strong><div class="meter"><span id="timebar"></span></div></div><div class="stat"><div class="label">Errands handled</div><strong id="count">0 / 3</strong><div class="meter"><span id="taskbar"></span></div></div></div>
 <div class="objective"><div class="tag">Your objective</div><p>Handle all three resident calls, then make it back to the <b>Lobby</b> before you run out of moves.</p></div>
@@ -26,6 +230,39 @@
 <div class="feed" aria-live="polite"><div class="label">Radio log</div><p id="log">You're at the Lobby. First calls are coming in — check the highlighted rooms.</p></div>
 <div id="outcome" class="outcome" role="status"></div><div class="controls"><button class="btn primary" id="restart">↻ Restart shift</button></div>
 </aside></div><div class="foot">A tiny after-hours campus duty simulation · no login, network, or install required</div></main>
+
+<div class="intro-backdrop show" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="missionTitle">
+  <div class="intro-stage" id="phoneStage">
+    <div class="phone-pop" aria-label="A pink flip phone ringing">
+      <div class="phone-antenna"></div>
+      <div class="phone-top">
+        <div class="phone-speaker"></div><div class="phone-camera"></div>
+        <div class="phone-screen"><span>RING</span><span>RING</span></div>
+        <div class="phone-star">✦</div>
+      </div>
+      <div class="phone-hinge"></div>
+      <div class="phone-bottom">
+        <div class="phone-brand">RA♡</div>
+        <div class="phone-pad"><i>✦</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>✿</i><i>0</i><i>♡</i></div>
+      </div>
+    </div>
+    <div class="ring-caption">INCOMING DUTY CALL…</div>
+    <div class="ring-dots"><i></i><i></i><i></i></div>
+  </div>
+  <section class="message-window" id="missionWindow" aria-live="polite">
+    <div class="window-bar"><span>♡ RA DUTY MESSAGES</span><span class="window-controls">_ □ ×</span></div>
+    <div class="message-content">
+      <div class="message-heading"><span class="message-heart">♥</span><div><b>HEY, NIGHT-SHIFT SUPERSTAR!</b><small>11:47 PM · 3 NEW MESSAGES</small></div></div>
+      <p class="message-intro">Your residents need you! Complete these three missions, then get back to the Lobby before your shift runs out.</p>
+      <div class="mission-row"><span class="mission-icon">♫</span><div><b>01 · QUIET PLEASE!</b><small>East Lounge — Handle the noise complaint.</small></div></div>
+      <div class="mission-row"><span class="mission-icon">✿</span><div><b>02 · LAUNDRY SOS</b><small>Laundry Room — Clean up the washer spill.</small></div></div>
+      <div class="mission-row"><span class="mission-icon">♡</span><div><b>03 · CHECK-IN TIME</b><small>Courtyard — Comfort a homesick first-year.</small></div></div>
+      <div class="message-warning">★ REMEMBER: YOU ONLY HAVE 7 MOVES!</div>
+      <button class="btn primary start-shift" id="startShiftBtn">LET'S GO! ▶</button>
+    </div>
+  </section>
+</div>
+
 <div class="modal-backdrop" id="congratsModal" role="dialog" aria-modal="true" aria-labelledby="congratsTitle"><div class="congrats"><div class="trophy">🏆</div><div class="eyebrow">Resident life · night shift</div><h2 id="congratsTitle">CONGRATS!</h2><p id="congratsMessage">All three resident calls are handled. Head back to the Lobby to clock out!</p><button class="btn primary" id="continueBtn">Keep going</button></div></div>
 <script>
 const nodes=[
@@ -54,5 +291,14 @@ $('where').textContent=`At ${node(state.at).name}`;$('moves').textContent=state.
 $('errands').innerHTML=calls.map(c=>{const done=state.done.includes(c.room);return `<div class="errand ${done?'done':''}"><span class="ico">${c.icon}</span><div><b>${c.title}</b><small>${c.detail}</small></div><span class="check">${done?'✓':''}</span></div>`}).join('');
 if(state.ended){$('outcome').className=`outcome show ${state.won?'win':'loss'}`;$('outcome').textContent=state.won?'✓ SHIFT COMPLETE — all three calls handled, and you made it back to the Lobby.':'✕ SHIFT OVER — the clock hit zero before you completed the return trip. Restart and plan a tighter route.'}
 }
-$('restart').addEventListener('click',reset);$('continueBtn').addEventListener('click',()=>$('congratsModal').classList.remove('show'));reset();
+
+$('restart').addEventListener('click',reset);
+$('continueBtn').addEventListener('click',()=>$('congratsModal').classList.remove('show'));
+$('startShiftBtn').addEventListener('click',()=>$('introOverlay').classList.add('hide'));
+reset();
+setTimeout(()=>{
+  $('phoneStage').style.display='none';
+  $('missionWindow').classList.add('show');
+},1450);
+
 </script></body></html>
