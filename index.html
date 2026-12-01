@@ -214,6 +214,20 @@ body{
  .phone-pop,.ring-dots i,.message-window{animation:none!important}
 }
 
+
+.scene-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#080414e8}
+.scene-backdrop.show{display:flex;animation:sceneIn .2s steps(4,end)}
+.scene-backdrop.fade-out{animation:sceneOut .65s ease forwards}
+.scene-card{width:min(540px,96vw);background:#241342;border:4px solid #f8ed58;box-shadow:8px 8px 0 #f04eaa,14px 14px 0 #090513;padding:12px;text-align:center;color:#fff4fb;font-family:"Courier New",monospace}
+.scene-titlebar{display:flex;justify-content:space-between;align-items:center;background:#d5f52c;color:#20142b;border:2px solid #090513;padding:7px 9px;font-size:10px;font-weight:1000;letter-spacing:.8px}
+.scene-card h2{margin:12px 0 8px;color:#ffec79;font-size:17px;letter-spacing:1px;text-shadow:2px 2px #ed4fa9}
+.scene-card img{display:block;width:100%;max-height:330px;object-fit:contain;background:#10091f;border:3px solid #f477c5;image-rendering:pixelated}
+.scene-card p{margin:10px 0 7px;color:#fff4fb;font-size:11px;line-height:1.5}
+.scene-progress{color:#67e7ef;font-size:9px;letter-spacing:2px}
+@keyframes sceneIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes sceneOut{to{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){.scene-backdrop,.scene-backdrop.fade-out{animation:none}}
+
 </style>
 </head>
 <body><main class="shell">
@@ -230,6 +244,17 @@ body{
 <div class="feed" aria-live="polite"><div class="label">Radio log</div><p id="log">You're at the Lobby. First calls are coming in — check the highlighted rooms.</p></div>
 <div id="outcome" class="outcome" role="status"></div><div class="controls"><button class="btn primary" id="restart">↻ Restart shift</button></div>
 </aside></div><div class="foot">A tiny after-hours campus duty simulation · no login, network, or install required</div></main>
+
+
+<div class="scene-backdrop" id="sceneBackdrop" aria-live="polite" aria-modal="true" role="dialog">
+ <section class="scene-card">
+  <div class="scene-titlebar"><span>♡ RESIDENT ASSISTANT // ACTION REPLAY</span><span>×</span></div>
+  <h2 id="sceneTitle">MISSION COMPLETE!</h2>
+  <img id="sceneGif" src="assets/noise-fix.gif" alt="Pixel-art reenactment of the RA resolving a dorm incident">
+  <p id="sceneCaption">You handled it!</p>
+  <div class="scene-progress">✦ INCIDENT RESOLVED ✦</div>
+ </section>
+</div>
 
 <div class="intro-backdrop show" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="missionTitle">
   <div class="intro-stage" id="phoneStage">
@@ -274,13 +299,26 @@ const nodes=[
 {id:'6',name:'Laundry Room',x:796,y:339}
 ]
 const edges=[['1','2'],['1','4'],['2','3'],['2','5'],['4','5'],['5','6'],['3','6']];
-const calls=[{room:'3',icon:'🔊',title:'Noise complaint',detail:'East Lounge · Quiet the late-night speaker'},{room:'6',icon:'🧺',title:'Laundry spill',detail:'Laundry Room · Clear a flooded washer'},{room:'5',icon:'🫶',title:'Homesick resident',detail:'Courtyard · Check in with a first-year'}];
+const calls=[{room:'3',icon:'🔊',title:'Noise complaint',detail:'East Lounge · Quiet the late-night speaker',gif:'assets/noise-fix.gif',caption:'You asked everyone to lower the volume and quiet hours are back on.'},{room:'6',icon:'🧺',title:'Laundry spill',detail:'Laundry Room · Clear a flooded washer',gif:'assets/laundry-fix.gif',caption:'You mopped up the water and made the laundry area safe.'},{room:'5',icon:'🫶',title:'Homesick resident',detail:'Courtyard · Check in with a first-year',gif:'assets/courtyard-fix.gif',caption:'You listened, offered support, and helped them feel less alone.'}];
 let state;
 const $=id=>document.getElementById(id);const node=id=>nodes.find(n=>n.id===id);const neighbors=id=>edges.filter(e=>e.includes(id)).map(e=>e[0]===id?e[1]:e[0]);
-function reset(){state={at:'1',moves:7,done:[],ended:false,won:false,congratsShown:false};$('outcome').className='outcome';$('outcome').textContent='';$('congratsModal').classList.remove('show');$('log').textContent="You're at the Lobby. First calls are coming in — check the highlighted rooms.";render()}
+
+let sceneTimer=null;
+function showMissionScene(call){
+ const backdrop=$('sceneBackdrop');
+ $('sceneTitle').textContent=call.title.toUpperCase()+' — FIXED!';
+ $('sceneGif').src=call.gif;
+ $('sceneGif').alt='Animated pixel-art reenactment: '+call.title;
+ $('sceneCaption').textContent=call.caption;
+ backdrop.classList.remove('fade-out');backdrop.classList.add('show');
+ if(sceneTimer) clearTimeout(sceneTimer);
+ sceneTimer=setTimeout(()=>{backdrop.classList.add('fade-out');setTimeout(()=>{backdrop.classList.remove('show','fade-out')},650)},3100);
+}
+
+function reset(){if(sceneTimer)clearTimeout(sceneTimer);$('sceneBackdrop').classList.remove('show','fade-out');state={at:'1',moves:7,done:[],ended:false,won:false,congratsShown:false};$('outcome').className='outcome';$('outcome').textContent='';$('congratsModal').classList.remove('show');$('log').textContent="You're at the Lobby. First calls are coming in — check the highlighted rooms.";render()}
 function move(to){if(state.ended)return;if(!neighbors(state.at).includes(to)){$('log').textContent=`Can't get there from here — ${node(to).name} has no direct corridor from ${node(state.at).name}. No move used.`;return}
 const from=state.at;state.at=to;state.moves--;const call=calls.find(c=>c.room===to&&!state.done.includes(c.room));let message=`Walked ${node(from).name} → ${node(to).name}.`;
-if(call){state.done.push(to);message+=` Resolved: ${call.title.toLowerCase()} — ${call.detail.split(' · ')[1]}.`}
+if(call){state.done.push(to);message+=` Resolved: ${call.title.toLowerCase()} — ${call.detail.split(' · ')[1]}.`;showMissionScene(call)}
 if(state.done.length===3&&!state.congratsShown){state.congratsShown=true;$('congratsMessage').textContent=state.at==='1'?'All three resident calls are handled. Your shift is complete!':'All three resident calls are handled. Head back to the Lobby to clock out!';$('congratsModal').classList.add('show')}if(state.done.length===3&&state.at==='1'){state.ended=true;state.won=true;message+=' All residents are settled. Shift complete!'}else if(state.moves===0){state.ended=true;message+=' Your shift clock ran out.'}
 $('log').textContent=message;render()}
 function render(){const legal=neighbors(state.at);$('edges').innerHTML=edges.map(([a,b])=>{const active=legal.includes(a)&&b===state.at||legal.includes(b)&&a===state.at;return `<line class="edge ${active?'active':''}" x1="${node(a).x}" y1="${node(a).y}" x2="${node(b).x}" y2="${node(b).y}"/>`}).join('');
